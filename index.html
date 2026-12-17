@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#f7dce4">
+  <meta name="description" content="Strawberry Café — a little pixel story about sweet moments.">
+  <title>Lily's Strawberry Café — A Little Story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="rotateNotice" class="rotate-notice" aria-live="polite">
+    <div class="rotate-card"><div class="rotate-icon">▱</div><h1>Putar perangkatmu</h1><p>Strawberry Café dimainkan dalam mode landscape agar seluruh dunia game terlihat nyaman.</p></div>
+  </div>
+  <main id="game-shell" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-berry">🍓</span><span>Lily's Strawberry Café</span><small>A LITTLE STORY</small></div>
+      <div class="hud">
+        <span class="hud-chip" id="dayLabel">DAY 1</span>
+        <span class="hud-chip" id="clockLabel">18:00</span>
+        <span class="hud-chip" id="coinLabel">♡ 120</span>
+        <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </header>
+    <section id="viewport-wrap">
+      <canvas id="game" aria-label="Dunia Strawberry Café"></canvas>
+      <div class="location-pill" id="locationLabel">STRAWBERRY TOWN</div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+      <div class="controls" id="controls">
+        <div class="joystick" id="joystick" aria-label="Analog movement"><div class="stick" id="stick"></div></div>
+        <div class="right-controls">
+          <button id="bagBtn" class="round-btn secondary" aria-label="Inventory">▣<small>TAS</small></button>
+          <button id="interactBtn" class="round-btn primary-action" aria-label="Interact">♡<small>INTERACT</small></button>
+        </div>
+      </div>
+      <div class="desktop-hint">WASD / ↑ ↓ ← → untuk bergerak <span>•</span> E untuk interaksi <span>•</span> I untuk tas</div>
+    </section>
+    <footer class="bottom-bar"><span id="objectiveLabel">Tujuan: Jelajahi Strawberry Town.</span><span id="saveLabel">AUTO-SAVE ON</span></footer>
+  </main>
+
+  <section id="cover" class="screen-layer">
+    <div class="cover-card">
+      <div class="cover-window">
+        <div class="awning">♡　♡　♡　♡　♡</div>
+        <div class="window-scene"><div class="window-sign">STRAWBERRY<br><i>MILK</i> CAFÉ</div><div class="berry-bowl">🍓 🍓 🍓</div><div class="counter"></div></div>
+      </div>
+      <div class="cover-copy"><p class="eyebrow">A LITTLE PLACE MADE WITH LOVE</p><h1>Strawberry<br><em>Café</em></h1><p class="cover-subtitle">sweet moments are waiting for you</p><div class="heart-divider">♡ ✦ ♡</div></div>
+      <div class="cover-actions"><button id="playBtn" class="menu-button play-button">PLAY</button><button id="settingsBtn" class="menu-button">SETTING</button><button id="continueBtn" class="menu-button continue-button hidden">CONTINUE</button></div>
+      <p class="cover-foot">A cozy pixel story by Lily & Sin</p>
+    </div>
+  </section>
+
+  <section id="dialog" class="dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="speaker">
+    <div class="dialog-card side-dialog" id="dialogCard"><div class="dialog-heading"><span id="speaker">Strawberry Café</span><button id="closeDialog" class="close-btn" aria-label="Tutup dialog">×</button></div><p id="dialogText" aria-live="polite"></p><div id="choices" class="choices"></div><div class="dialog-hint" id="dialogHint">Ketuk panel untuk melanjutkan ♡</div></div>
+  </section>
+  <section id="inventory" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog-card panel-card"><div class="dialog-heading"><span>Inventory Lily</span><button id="closeBag" class="close-btn">×</button></div><p class="panel-note">Barang yang Lily bawa saat ini.</p><div id="inventoryList" class="inventory-list"></div><button id="closeBag2" class="primary wide">Kembali</button></div></section>
+  <section id="settings" class="modal hidden" role="dialog" aria-modal="true"><div class="dialog-card panel-card"><div class="dialog-heading"><span>Settings</span><button id="closeSettings" class="close-btn">×</button></div><label class="setting-row"><span>Musik latar</span><input type="checkbox" id="musicToggle" checked></label><label class="setting-row"><span>Efek suara</span><input type="checkbox" id="sfxToggle" checked></label><label class="setting-row"><span>Kecepatan teks</span><select id="textSpeed"><option value="normal">Normal</option><option value="fast">Cepat</option></select></label><p class="panel-note">Pengaturan disimpan otomatis.</p><button id="closeSettings2" class="primary wide">Selesai</button></div></section>
+  <section id="menu" class="modal hidden"><div class="dialog-card panel-card"><div class="dialog-heading"><span>Game Menu</span><button id="closeMenu" class="close-btn">×</button></div><button id="menuInventory" class="menu-row">▣　Inventory</button><button id="menuSettings" class="menu-row">⚙　Settings</button><button id="saveNow" class="menu-row">♡　Simpan permainan</button><button id="backTitle" class="menu-row">⌂　Kembali ke judul</button><button id="closeMenu2" class="primary wide">Lanjut bermain</button></div></section>
+  <section id="shopPanel" class="modal hidden"><div class="dialog-card panel-card"><div class="dialog-heading"><span id="shopTitle">Town Market</span><button id="closeShop" class="close-btn">×</button></div><p id="shopDescription" class="panel-note"></p><div id="shopItems" class="shop-items"></div><button id="closeShop2" class="primary wide">Selesai</button></div></section>
+  <section id="cookPanel" class="modal hidden"><div class="dialog-card panel-card"><div class="dialog-heading"><span>Kitchen — Strawberry Café</span><button id="closeCook" class="close-btn">×</button></div><p class="panel-note">Pilih resep yang ingin Lily buat.</p><div id="recipeList" class="shop-items"></div><button id="closeCook2" class="primary wide">Kembali</button></div></section>
+  <section id="letterPanel" class="modal hidden"><div class="letter-card"><div class="letter-flower">✿　♡　✿</div><p class="eyebrow">A LITTLE LETTER</p><h2>Untuk Lily</h2><p id="letterText">Ada hal-hal sederhana yang menjadi istimewa karena kita menjalaninya bersama. Terima kasih untuk setiap cerita, tawa, dan kenangan kecil yang kita kumpulkan.</p><p class="letter-sign">— Sin</p><button id="openEnvelope" class="primary wide">Buka surat</button></div></section>
+  <section id="ending" class="screen-layer hidden"><div class="ending-card"><div class="ending-stars">✦　·　♡　·　✦</div><h1>Our little story<br><em>continues...</em></h1><p>Malam ini menjadi satu kenangan manis di Strawberry Café.</p><button id="endingContinue" class="menu-button play-button">SELESAI</button></div></section>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+  <script src="game.js"></script>
+</body>
+</html>
